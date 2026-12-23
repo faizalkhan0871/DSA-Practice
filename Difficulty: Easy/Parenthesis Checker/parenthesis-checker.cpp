@@ -1,25 +1,28 @@
 class Solution {
-  public:
+public:
     bool isBalanced(string& s) {
-        stack<char>st;
-        for(int i = 0 ; i < s.length(); i++){
-            if(s[i]=='(' || s[i]=='{' || s[i]=='['){
-                st.push(s[i]);
+        stack<char> st;
+
+        for(char ch : s) {
+            if(ch == '(' || ch == '{' || ch == '[') {
+                st.push(ch);
             }
-            else{
-                if(st.empty()){
+            else {
+                if(st.empty()) {
                     return false;
                 }
-                char top = st.top();
-                if(s[i]==')' && top!='(') return false;
-                if(s[i]=='}' && top!='{') return false;
-                if(s[i]==']' && top!='[') return false;
-                
-                st.pop();
+
+                if(ch == ')' && st.top() == '(' ||
+                   ch == '}' && st.top() == '{' ||
+                   ch == ']' && st.top() == '[') {
+                    st.pop();
+                }
+                else {
+                    return false;
+                }
             }
         }
+
         return st.empty();
-        // code here
-        
     }
 };
